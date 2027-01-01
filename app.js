@@ -14,7 +14,7 @@ const keys = async st => [...new Set([...mem[st].keys(), ...(await tx(st, 'reado
 /* ---- État ---- */
 let book, mode = 'full', list = [], have = {}, busy = null, playing = null, ask = null; const live = new Map();
 const conf = Object.assign({ amb: 'sea', lvl: 45, len: 'mid', style: 'story', voice: 'Bodi', tone: '', bg: true }, ls.get('conf', {}));
-let noteT; const note = (t, keep) => { clearTimeout(noteT); $('msg').textContent = t; $('msg').hidden = !t; if (t && !keep) noteT = setTimeout(() => $('msg').hidden = true, 9000); };
+let noteT; const note = (t, keep) => { clearTimeout(noteT); $('msg').textContent = t; $('msg').hidden = !t; if (t && !keep) noteT = setTimeout(() => $('msg').hidden = true, 9000); window.RAWI?.hook?.('note', t); };
 const mmss = s => { s = Math.max(0, Math.round(s || 0)); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, c = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${c}` : `${m}:${c}`; };
 const mins = m => m < 1 ? 'أقل من دقيقة' : m < 2 ? 'دقيقة تقريبا' : m < 3 ? 'دقيقتان تقريبا' : m < 90 ? `نحو ${Math.round(m)} ${m <= 10.5 ? 'دقائق' : 'دقيقة'}` : hours(m / 60);
 const hours = h => { const n = h < 5 ? Math.round(h * 2) / 2 : Math.round(h), i = Math.floor(n); return 'نحو ' + (i === 1 ? 'ساعة' : i === 2 ? 'ساعتين' : i < 11 ? i + ' ساعات' : i + ' ساعة') + (n > i ? ' ونصف' : ''); };
@@ -88,15 +88,16 @@ let again = null; const resume = () => { if (again && !busy && G.key.get() && na
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (busy) wake(true); resume(); } }); addEventListener('online', resume);
 
 /* ---- Livres ---- */
+const readOf = b => { const r = ls.get('read.' + b.id + '|full', null); return !(r?.f > .0005) ? '' : r.f > .995 ? '، أنهيت قراءته' : `، قرأت ${Math.max(1, Math.floor(r.f * 100))}٪`; };
 async function drawBooks() {
   const all = []; for (const k of await keys('books')) { const b = await get('books', k); if (b) all.push(b); }
   all.sort((a, b) => b.at - a.at);
   $('books').replaceChildren(...all.map(b => {
     const d = document.createElement('div'); d.className = 'bk'; d.setAttribute('aria-current', book?.id === b.id);
     const o = document.createElement('button'), s = document.createElement('span'), m = document.createElement('small'); s.textContent = b.title; s.dir = 'auto';
-    m.textContent = b.wish ? `${b.a}، ينتظر ملف الكتاب` : `${b.parts.length === 1 ? 'جزء واحد' : b.parts.length === 2 ? 'جزءان' : b.parts.length + (b.parts.length > 10 ? ' جزءا' : ' أجزاء')}، ${b.audio ? 'تسجيل صوتي' : b.lang === 'ar' ? 'عربي' : 'فرنسي'}${b.demo ? '، نص تجريبي' : ''}`; m.style.display = 'block'; m.dir = 'rtl'; s.append(m); o.append(s); o.onclick = () => b.wish ? attach(b) : open(b, true); if (b.wish) { const y = document.createElement('small'); y.textContent = 'أرفق الملف'; y.style.cssText = 'color:var(--hot);font-weight:600;flex:none'; o.append(y); }
+    m.textContent = b.wish ? `${b.a}، ينتظر ملف الكتاب` : `${b.parts.length === 1 ? 'جزء واحد' : b.parts.length === 2 ? 'جزءان' : b.parts.length + (b.parts.length > 10 ? ' جزءا' : ' أجزاء')}، ${b.audio ? 'تسجيل صوتي' : b.lang === 'ar' ? 'عربي' : 'فرنسي'}${b.demo ? '، نص تجريبي' : ''}${readOf(b)}`; m.style.display = 'block'; m.dir = 'rtl'; s.append(m); o.append(s); o.onclick = () => b.wish ? attach(b) : open(b, true); if (b.wish) { const y = document.createElement('small'); y.textContent = 'أرفق الملف'; y.style.cssText = 'color:var(--hot);font-weight:600;flex:none'; o.append(y); }
     const x = document.createElement('button'); x.className = 'x'; x.textContent = 'حذف'; x.setAttribute('aria-label', 'حذف ' + b.title);
-    x.onclick = async () => { if (!x.dataset.y) { x.dataset.y = 1; x.textContent = 'تأكيد الحذف'; setTimeout(() => { x.textContent = 'حذف'; delete x.dataset.y; }, 4000); return; } if (busy?.b.id === b.id) { stopWork(); stopWork(); } again = null; for (const k of await keys('audio')) if (String(k).startsWith(b.id + '|')) await del('audio', k); await del('books', b.id); if (b.demo) ls.set('nodemo', 1); if (book?.id === b.id) { book = null; $('book').hidden = true; } await drawBooks(); drawShelf(); };
+    x.onclick = async () => { if (!x.dataset.y) { x.dataset.y = 1; x.textContent = 'تأكيد الحذف'; setTimeout(() => { x.textContent = 'حذف'; delete x.dataset.y; }, 4000); return; } if (busy?.b.id === b.id) { stopWork(); stopWork(); } again = null; for (const k of await keys('audio')) if (String(k).startsWith(b.id + '|')) await del('audio', k); await del('books', b.id); try { for (const k of Object.keys(localStorage)) if (k.startsWith('rawi.') && k.includes(b.id)) localStorage.removeItem(k); } catch {} if (b.demo) ls.set('nodemo', 1); if (book?.id === b.id) { book = null; $('book').hidden = true; } await drawBooks(); drawShelf(); };
     d.append(o, x); return d;
   }));
   return all;
@@ -153,6 +154,7 @@ function draw() {
     const k = keyOf(book, mode, i), d = document.createElement('button'), b = document.createElement('b'), s = document.createElement('span'); d.className = 'pt' + (playing?.k === k ? ' on' : ''); b.textContent = p.title; b.dir = 'auto'; s.className = 'dim';
     s.textContent = playing?.k === k ? 'يُقرأ الآن' : have[k] ? mmss(have[k]) : live.has(k) ? 'يُحوّل الآن' : refused.has(k) ? 'لم تقبله Google' : ''; d.append(b, s); d.onclick = () => listen(i); return d;
   }));
+  window.RAWI?.hook?.('draw');
 }
 
 /* ---- Conversion du livre entier, avec écoute dès les premières secondes ---- */
@@ -234,7 +236,7 @@ let drag = false, lastSave = 0;
 au.ontimeupdate = () => {
   if (!drag && au.duration) $('seek').value = au.currentTime / au.duration * 1000; $('tm').textContent = `${mmss(au.currentTime)} / ${mmss(playing?.grow !== undefined ? (list[playing.i] ? est(list[playing.i], playing.b.lang) : 0) * 60 : au.duration)}`;
   if (playing && Date.now() - lastSave > 4000) { lastSave = Date.now(); ls.set('pos.' + playing.k, au.currentTime); ls.set('at.' + playing.b.id + playing.m, playing.i); }
-  ahead();
+  ahead(); window.RAWI?.hook?.('time');
   if (sleepAt && Date.now() > sleepAt) { sleepAt = 0; $('sleep').value = 0; au.pause(); }
 };
 au.onended = async () => { if (!playing) return; if (playing.grow !== undefined) { $('pp').textContent = 'يجهّز…'; const l = live.get(playing.k); if (l) return feed(l); const a = await get('audio', playing.k); if (!a) { playing = null; draw(); return note('توقفت القراءة هنا لأن بقية هذا الجزء لم تُحوّل بعد.', true); } if (a.dur - playing.grow > .5) { const at = playing.grow; playing.grow = undefined; bg.pause(); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(a.blob); au.src = url; au.addEventListener('loadedmetadata', () => { au.currentTime = at; }, { once: true }); return au.play().catch(() => {}); } } ls.set('pos.' + playing.k, 0); next(); };
@@ -282,7 +284,7 @@ async function summarize() {
     if (!text) throw { code: 'short' };
     const paras = fromText(text.replace(/[*#]+/g, '')), parts = makeParts(paras, b.lang).map((p, i, a) => ({ ...p, title: (b.lang === 'ar' ? 'ملخّص ' : 'Résumé : ') + b.title + (a.length > 1 ? ` (${i + 1}/${a.length})` : '') }));
     for (const k of await keys('audio')) if (String(k).startsWith(b.id + '|sum|')) await del('audio', k);
-    b.sum = { text: paras.join('\n\n'), parts }; if (b.vx) delete b.vx.sum; await put('books', b);
+    b.sum = { text: paras.join('\n\n'), parts }; if (b.vx) delete b.vx.sum; ls.set('read.' + b.id + '|sum', null); ls.set('marks.' + b.id + '|sum', []); await put('books', b);
   } catch (e) {
     if (e.code === 'short') note('النص أقصر من أن يلخّص.', true); else if (e.code !== 'stop') { console.error(e); note(e.code === 'net' ? 'انقطع التلخيص. حاول مرة أخرى.' : why(e), true); }
   }
@@ -379,6 +381,9 @@ async function suggest() {
 }
 $('moreBtn').onclick = suggest;
 $('ownGo').onclick = () => { const n = $('ownSpec').value.trim(); if (!n || sugBusy) return; const c = CATALOG.find(s => s.name === n); if (!c && !own.includes(n)) { own.push(n); ls.set('own', own); } spec = c ? c.id : 'x:' + n; ls.set('spec', spec); $('ownSpec').value = ''; if (!c && !sug[spec]) suggest(); else drawShelf(); };
+
+/* ---- Ce que l'écran de lecture (reader.js) utilise ---- */
+window.RAWI = { get book() { return book; }, get mode() { return mode; }, get list() { return list; }, get have() { return have; }, get playing() { return playing; }, au, ls, mins, listen, books: drawBooks, hook: null };
 
 /* ---- Démarrage ---- */
 (async () => {
