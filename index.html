@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>راوي البحر</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: https://generativelanguage.googleapis.com; media-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; worker-src 'self' blob:; script-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="كتابك بصوت راوٍ هادئ، والموج في الخلفية">
+<meta name="theme-color" content="#0a2329">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="راوي البحر"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600&family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b2a30;--deep:#071d22;--mid:#15434a;--foam:#f2ece0;--dim:#a9c4c3;--hot:#ff9a7a;--hotink:#2b0f06}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--foam);font:300 16px/1.7 "Readex Pro",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"El Messiri","Readex Pro",serif;font-weight:600;line-height:1.2;margin:0}
+h2{font-size:26px}b,strong{font-weight:600}p{margin:0}
+.band{padding-block:28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:760px;margin:auto;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+button,.btn{font:600 16px/1.3 "Readex Pro",Tahoma,sans-serif;min-height:48px;padding:10px 20px;border:0;border-radius:14px;background:var(--mid);color:var(--foam);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.hot{background:var(--hot);color:var(--hotink)}.ghost{background:none;box-shadow:inset 0 0 0 1.5px #3b6a70}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--foam);outline-offset:2px}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dim{color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;overflow:hidden;background:linear-gradient(#0a2329,#1b5058 68%,#2b6a6e);padding-top:env(safe-area-inset-top,0px)}
+header .sky{display:block;width:100%;height:clamp(250px,48vw,380px)}
+header .t{position:absolute;inset-inline-start:max(5vw,16px);top:calc(26px + env(safe-area-inset-top,0px));max-width:min(56%,420px)}
+header h1{font-size:clamp(34px,7vw,52px)}
+header p{color:#d5e4e0;margin-top:6px}
+.w1,.w2,.w3{animation:drift 13s ease-in-out infinite alternate}.w2{animation-duration:9s;animation-direction:alternate-reverse}.w3{animation-duration:7s}
+@keyframes drift{from{transform:translateX(-46px)}to{transform:translateX(46px)}}
+.boat{transform-box:fill-box;transform-origin:50% 90%;animation:rock 7s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-4deg) translateY(3px)}to{transform:rotate(4deg) translateY(-5px)}}
+</style>
+<header>
+<svg class="sky" viewBox="0 0 800 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <circle cx="250" cy="120" r="46" fill="#f6ead2"/><circle cx="266" cy="110" r="40" fill="#efdcb8" opacity=".5"/>
+ <g fill="#f2ece0"><circle cx="90" cy="60" r="2"/><circle cx="160" cy="180" r="1.6"/><circle cx="340" cy="50" r="2"/><circle cx="420" cy="140" r="1.5"/><circle cx="560" cy="200" r="1.8"/><circle cx="40" cy="160" r="1.6"/></g>
+ <path class="w1" d="M-100 262 Q-50 244 0 262 T100 262 T200 262 T300 262 T400 262 T500 262 T600 262 T700 262 T800 262 T900 262 V400 H-100Z" fill="#2f7276"/>
+ <g fill="#f6ead2" opacity=".55"><rect x="214" y="272" width="72" height="4" rx="2"/><rect x="228" y="284" width="52" height="4" rx="2"/><rect x="206" y="296" width="60" height="4" rx="2"/></g>
+ <g class="boat"><path d="M400 292 C372 264 322 262 288 274 L300 316 C334 306 374 308 400 330Z" fill="#fbf5e8"/><path d="M400 292 C428 264 478 262 512 274 L500 316 C466 306 426 308 400 330Z" fill="#e6d9bf"/>
+ <path d="M284 274 L298 324 C336 314 372 318 400 340 C428 318 464 314 502 324 L516 274 L500 316 C466 306 426 308 400 330 C374 308 334 306 300 316Z" fill="#ff9a7a"/>
+ <g stroke="#9fb0a5" stroke-width="2.4" fill="none"><path d="M308 281q42-8 78 14M312 291q40-7 74 14M492 281q-42-8-78 14M488 291q-40-7-74 14"/></g></g>
+ <path class="w2" d="M-100 322 Q-60 302 -20 322 T60 322 T140 322 T220 322 T300 322 T380 322 T460 322 T540 322 T620 322 T700 322 T780 322 T860 322 T940 322 V400 H-100Z" fill="#1a525a"/>
+ <path class="w3" d="M-100 354 Q-65 340 -30 354 T40 354 T110 354 T180 354 T250 354 T320 354 T390 354 T460 354 T530 354 T600 354 T670 354 T740 354 T810 354 T880 354 T950 354 V400 H-100Z" fill="#0b2a30"/>
+</svg>
+<div class="t"><h1>راوي البحر</h1><p>كتابك بصوت راوٍ هادئ، والموج في الخلفية</p></div>
+</header>
+
+<style>
+#drop{background:var(--mid);border-radius:20px;padding:20px;display:grid;gap:14px}
+#drop.over{outline:3px dashed var(--hot)}
+#books{display:grid;gap:8px}
+.bk{display:flex;gap:8px}.bk>button:first-child{flex:1;justify-content:flex-start;text-align:start;background:var(--deep);padding:14px 16px}
+.bk>button:first-child span{display:block;width:100%;text-align:right;overflow-wrap:anywhere}.bk small{font-weight:300;color:var(--dim);font-size:14px}
+.bk .x{background:none;padding:0 12px;color:var(--dim)}
+.bk[aria-current=true]>button:first-child{box-shadow:inset 0 0 0 2px var(--hot)}
+textarea,input[type=text],input[type=password],select{font:300 16px/1.7 "Readex Pro",Tahoma,sans-serif;width:100%;background:var(--deep);color:var(--foam);border:1.5px solid #3b6a70;border-radius:12px;padding:10px 12px;min-height:48px}
+textarea{min-height:150px}
+#keyBox{background:var(--foam);color:#13282b;border-radius:20px;padding:20px;display:grid;gap:14px}#keyBox .dim{color:#3d5a5c}#keyBox a{color:#13282b}#keyBox .btn{text-decoration:none;color:var(--foam);background:#0b2a30;justify-self:start}#keyBox input{background:#fff;color:#13282b}#keyBox ol{margin:0;padding-inline-start:22px;display:grid;gap:12px}#keyBox h2{font-size:23px}
+#msg{position:sticky;top:78px;z-index:2;max-width:760px;width:calc(100% - 32px);margin:12px auto 0;border-radius:12px;background:var(--foam);color:#13282b;padding:12px 16px}
+</style>
+<style>
+nav{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px max(5vw,16px)}
+nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:1fr 1fr;background:var(--deep);border-radius:16px;padding:5px}
+nav button{background:none}nav button[aria-selected=true]{background:var(--hot);color:var(--hotink)}
+#spec{display:flex;flex-wrap:wrap;gap:8px}#spec button{min-height:44px;padding:8px 14px;font-weight:400;font-size:15px}#spec button[aria-pressed=true]{background:var(--foam);color:#13282b;font-weight:600}
+#shelf{display:grid;gap:10px}#shelf h3{font:600 17px/1.5 "Readex Pro",Tahoma,sans-serif;margin:14px 0 0}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--mid);border-radius:16px;padding:14px 16px}
+.cb.w{background:none;box-shadow:inset 0 0 0 1.5px #3b6a70}.cb b,.cb span{display:block;overflow-wrap:anywhere}.cb b{font-size:17px;line-height:1.45}.cb .btn{text-decoration:none;justify-self:start;background:var(--bg)}.cb button{padding:8px 14px;font-size:15px;min-height:44px}.cb:not(.w) button:not(.hot){background:var(--bg)}
+.cb:not(.w) .dim{color:#c5d9d6}
+@media(max-width:480px){.cb{grid-template-columns:minmax(0,1fr)}.cb button{justify-self:start}}
+</style>
+<div id="navtop"></div>
+<nav><div role="tablist"><button role="tab" id="navMine" aria-selected="true">مكتبتي</button><button role="tab" id="navLib" aria-selected="false">المكتبة</button></div></nav>
+
+<section class="band" id="lib" hidden><div class="in">
+ <h2>اختر التخصص</h2>
+ <div id="spec"></div>
+ <div id="shelf"></div>
+ <div id="more" hidden class="in"><div class="row"><button class="ghost" id="moreBtn">اقترح كتبا أخرى في هذا التخصص</button></div></div>
+ <div id="other" hidden class="lab"><label for="ownSpec">تخصص آخر غير موجود في القائمة</label><div class="row" style="flex-wrap:nowrap"><input type="text" id="ownSpec" placeholder="مثال: الزراعة" maxlength="60"><button id="ownGo">ابحث</button></div><span class="dim">يقترح Gemini الكتب بمفتاحك. تأكد من العنوان قبل شراء الكتاب.</span></div>
+ <p class="dim">النصوص الكاملة من الملك العام: مشروعا OpenITI وGutenberg. التسجيلات البشرية: LibriVox. صوت الراوي: Gemini من Google.</p>
+</div></section>
+<p id="msg" role="status" hidden></p>
+
+<section class="band" id="mine"><div class="in">
+ <div id="keyBox" hidden>
+  <h2>خطوة واحدة قبل القراءة</h2>
+  <p>صوت الراوي من Google، ويحتاج إلى مفتاح خاص بك. تفعل هذا مرة واحدة فقط.</p>
+  <ol><li><span>افتح صفحة المفاتيح بحساب Google، واضغط <b dir="ltr">Create API key</b>، ثم انسخ المفتاح.</span><div style="margin-top:8px"><a class="btn" href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">افتح صفحة المفاتيح</a></div></li>
+  <li><label for="keyIn">ألصق المفتاح هنا</label><input type="password" id="keyIn" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:8px"></li></ol>
+  <div><button class="hot" id="keySave">احفظ المفتاح</button></div>
+  <p class="dim">المفتاح مثل كلمة السر، فلا ترسله إلى أحد. يبقى على هذا الجهاز، ولا يرسله التطبيق إلا إلى Google.</p>
+ </div>
+ <div id="drop">
+  <div class="row"><button class="hot" id="pick">أضف كتابا</button><button class="ghost" id="pasteBtn" aria-expanded="false">ألصق نصا</button><button class="ghost" id="demo">اسمع الصوت أولا</button></div>
+  <p class="dim">PDF أو EPUB أو Word أو نص، بالعربية أو الفرنسية، أو تسجيل صوتي MP3. يُرسل نص الكتاب إلى Google لتقرأه، وفي الخطة المجانية قد تستعمله لتحسين خدماتها.</p>
+  <input type="file" id="file" hidden multiple accept="audio/*,.mp3,.m4a,.pdf,.epub,.docx,.txt,.md,application/pdf,application/epub+zip,text/plain">
+  <div id="paste" hidden class="in"><label for="pt">العنوان</label><input type="text" id="pt" placeholder="مثال: فصل من كتابي"><label for="px">النص</label><textarea id="px"></textarea><div><button class="hot" id="pasteOk">أضف النص</button></div></div>
+ </div>
+ <div id="books"></div>
+</div></section>
+
+<style>
+#book{background:var(--deep)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:16px;padding:5px}
+.tabs button{background:none}.tabs button[aria-selected=true]{background:var(--foam);color:#13282b}
+#set{display:grid;gap:16px;background:var(--bg);border-radius:20px;padding:18px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1 1 68px;padding:8px 10px;font-weight:400}.seg button[aria-pressed=true]{background:var(--foam);color:#13282b;font-weight:600}
+.lab{display:grid;gap:8px}.chk{display:flex;gap:12px;align-items:center;min-height:44px}.chk input{width:24px;height:24px;flex:none;accent-color:var(--hot)}input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
+#bar{height:10px;border-radius:5px;background:var(--mid);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--hot);transition:width .3s}
+#parts{display:grid;gap:2px;border-radius:16px;overflow:hidden}
+.pt{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:start;background:var(--bg);border-radius:0;padding:12px 16px;font-weight:400}
+.pt b{font-weight:400;overflow-wrap:anywhere;line-height:1.45}.pt .dim{flex:none}.pt.on{background:var(--mid)}#parts{max-height:560px;overflow-y:auto}
+#sumtext{white-space:pre-wrap;background:var(--bg);border-radius:16px;padding:16px;max-height:340px;overflow:auto}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--dim)}
+#peek{white-space:pre-wrap;max-height:260px;overflow:auto;background:var(--bg);border-radius:14px;padding:14px}
+</style>
+<section class="band" id="book" hidden><div class="in">
+ <h2 id="bt"></h2>
+ <p class="dim" id="total"></p>
+ <div class="tabs" id="tabs" role="tablist"><button role="tab" id="tabFull" aria-selected="true">الكتاب كاملا</button><button role="tab" id="tabSum" aria-selected="false">الملخّص</button></div>
+
+ <div id="sumBox" class="in" hidden>
+  <div class="lab"><span>طول الملخّص</span><div class="seg" id="len"></div></div>
+  <div class="lab"><span>أسلوب الملخّص</span><div class="seg" id="sty"></div></div>
+  <div class="row"><button class="hot" id="mkSum">لخّص الكتاب</button><button class="ghost" id="stopSum" hidden>أوقف</button><span class="dim" id="sumNote"></span></div>
+  <div id="sumtext" hidden></div>
+ </div>
+
+ <div class="row"><button class="hot" id="go">استمع إلى الكتاب</button><button class="ghost" id="conv">حوّل الكتاب كاملا دفعة واحدة</button><button class="ghost" id="halt" hidden>أوقف التحويل</button><button id="saveAll" hidden>احفظ الكتاب كاملا في هاتفي</button></div>
+ <div id="work" hidden class="lab"><div id="bar"><i></i></div><span id="st" role="status"></span></div>
+ <p class="dim" id="cost"></p>
+ <div id="set">
+  <div class="lab"><span>صوت الراوي</span><div class="seg" id="vox"></div></div>
+  <div class="lab"><span>أسلوب القراءة</span><div class="seg" id="tone"></div></div>
+  <p class="dim" id="lockv" hidden></p>
+  <div><button class="ghost" id="demo2">اسمع عيّنة بهذا الاختيار</button></div>
+  <div class="lab"><span>صوت الخلفية</span><div class="seg" id="amb"></div></div>
+  <label class="lab" for="lvl">قوة الخلفية<input type="range" id="lvl" min="0" max="100" value="45"></label>
+  <label class="chk"><input type="checkbox" id="bgOn"><span>ساعد على إكمال التحويل والشاشة مغلقة<span class="dim" style="display:block">يعمل صوت بحر أثناء التحويل كي لا يوقف الهاتف الصفحة. إن توقف التحويل فسيكمل عند فتح التطبيق.</span></span></label>
+  <div class="row"><button class="ghost" id="redo" hidden>امسح الصوت وأعد التحويل</button></div>
+  <p class="dim" id="keyOk" hidden>مفتاح Google محفوظ على هذا الجهاز. <button id="keyDel" style="background:none;padding:0 6px;color:var(--foam);text-decoration:underline;font-size:14px">احذف المفتاح</button></p>
+ </div>
+
+ <div id="parts"></div>
+ <details id="peekBox"><summary>راجع النص المستخرج</summary><div id="peek" dir="auto"></div></details>
+</div></section>
+
+<style>
+#player{position:sticky;bottom:0;background:var(--foam);color:#13282b;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
+#player .in{gap:6px}#player .row{justify-content:space-between;flex-wrap:nowrap}
+#now{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#seek{height:30px}#player button{background:#d8e2dc;color:#13282b;padding:8px 12px;min-height:44px;font-size:14px}#player #pp{background:#0b2a30;color:var(--foam);min-width:84px}
+#player select{width:auto;background:#d8e2dc;color:#13282b;border:0;min-height:44px;padding:4px 10px}
+#tm{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<div id="player" hidden><div class="in">
+ <div class="row"><span id="now"></span><span id="tm" dir="ltr"></span></div>
+ <input type="range" id="seek" min="0" max="1000" value="0" aria-label="موضع القراءة">
+ <div class="row"><button id="back" aria-label="ارجع 15 ثانية">−15 ث</button><button id="pp">شغّل</button><button id="fwd" aria-label="تقدّم 30 ثانية">+30 ث</button>
+ <select id="sleep" aria-label="مؤقت النوم"><option value="0">بلا مؤقت</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select></div>
+</div><audio id="au" preload="metadata"></audio><audio id="bg" loop></audio></div>
+
+<script src="catalog.js"></script>
+<script src="text.js"></script>
+<script src="google.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
